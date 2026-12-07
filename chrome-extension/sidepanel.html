@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tamghrabit</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Tamghrabit</h1>
+      <span class="ar" dir="rtl" lang="ar">تمغربيت</span>
+    </div>
+    <p class="tagline">Traduis vers la darija en un clic</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-head">
+        <span>Texte source</span>
+        <span class="count"><span id="count">0</span> car.</span>
+      </div>
+      <textarea id="source" placeholder="Sélectionne un texte sur une page, puis clic droit → Traduire en Darija. Ou écris ici…"></textarea>
+      <div class="row">
+        <button id="clear" class="ghost" type="button">Effacer</button>
+        <button id="translate" class="primary" type="button">Traduire</button>
+      </div>
+    </section>
+
+    <div id="status" role="status"></div>
+
+    <section class="card result-card">
+      <div class="card-head">
+        <span>Darija</span>
+        <span class="tools">
+          <button id="speak" class="icon" type="button" title="Écouter">🔊</button>
+          <button id="copy" class="icon" type="button" title="Copier">📋</button>
+        </span>
+      </div>
+      <div id="result" dir="rtl" lang="ar"></div>
+    </section>
+
+    <section id="historySection" hidden>
+      <h2>Récent</h2>
+      <ul id="history"></ul>
+    </section>
+
+    <details id="settings">
+      <summary>⚙ Paramètres</summary>
+      <label for="url">URL de l'API</label>
+      <input id="url" type="text">
+      <label for="user">Utilisateur</label>
+      <input id="user" type="text" autocomplete="off">
+      <label for="password">Mot de passe</label>
+      <input id="password" type="password" autocomplete="off">
+      <button id="save" class="ghost" type="button">Enregistrer</button>
+    </details>
+  </main>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

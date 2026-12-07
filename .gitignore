@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+target/
+*.pwd
+target/
+.idea/
+*.iml
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.expo/
+.env
+.env.*
+!.env.example
+gemini-api-key

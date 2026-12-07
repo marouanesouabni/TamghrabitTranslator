@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Tamghrabit Translator",
+  "version": "1.0",
+  "description": "Traduit le texte sélectionné vers la darija marocaine.",
+  "permissions": ["contextMenus", "sidePanel", "storage"],
+  "host_permissions": ["http://127.0.0.1:8081/*"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Darija Translator" }
+}
