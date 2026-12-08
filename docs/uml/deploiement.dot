@@ -1,0 +1,42 @@
+digraph Deploiement {
+  graph [charset="UTF-8", bgcolor="#ffffff", pad=0.28, nodesep=0.36, ranksep=0.62, newrank=true,
+         labelloc=t, fontname="DejaVu Sans Bold", fontsize=22,
+         label="Tamghrabit Translator · Diagramme de déploiement\nConfiguration locale de démonstration"];
+  node [shape=box, style=filled, fillcolor="#ffffff", color="#7186a4", margin="0.16,0.10",
+        fontname="DejaVu Sans", fontsize=11, fontcolor="#172640"];
+  edge [arrowhead=vee, color="#405473", fontcolor="#293f60", fontname="DejaVu Sans", fontsize=9, arrowsize=0.75];
+
+  subgraph cluster_ubuntu {
+    label=<<FONT POINT-SIZE="10">« device »</FONT><BR/><B>Poste Ubuntu</B>>;
+    labeljust=l;
+    fontname="DejaVu Sans"; fontsize=14; fontcolor="#172640";
+    style="rounded,filled"; color="#9bb0cd"; fillcolor="#f4f7fc"; margin=20;
+
+    chrome [label=<<FONT POINT-SIZE="10">« executionEnvironment »</FONT><BR/><B>Chrome</B><BR/>Extension Manifest V3<BR/>Menu contextuel et panneau latéral>];
+    python [label=<<FONT POINT-SIZE="10">« executionEnvironment »</FONT><BR/><B>Python 3</B><BR/>Client en ligne de commande · requests>];
+    php [label=<<FONT POINT-SIZE="10">« executionEnvironment »</FONT><BR/><B>Serveur PHP local</B><BR/>Formulaire PHP · cURL<BR/>127.0.0.1:8082>];
+    metro [label=<<FONT POINT-SIZE="10">« executionEnvironment »</FONT><BR/><B>Expo / Metro</B><BR/>Port de démo · 8084>];
+
+    subgraph cluster_wildfly {
+      label=<<FONT POINT-SIZE="10">« executionEnvironment »</FONT><BR/><B>WildFly 40.0.1.Final</B><BR/><FONT POINT-SIZE="10">Java 21 · HTTP :8081</FONT>>;
+      labeljust=l;
+      fontname="DejaVu Sans"; fontsize=12; fontcolor="#172640";
+      labelloc=b;
+      style="rounded,filled"; color="#6d92be"; fillcolor="#e4eefb"; margin=15;
+      war [label=<<FONT POINT-SIZE="10">« artifact »</FONT><BR/><B>Translator-1.0-SNAPSHOT.war</B><BR ALIGN="LEFT"/>POST /api/translate → JSON<BR ALIGN="LEFT"/>POST /api/speak → audio/wav<BR ALIGN="LEFT"/>HTTP Basic · rôle translator<BR ALIGN="LEFT"/>>, shape=note];
+    }
+    {rank=same; chrome; python; php; metro;}
+    chrome -> python -> php -> metro [style=invis, weight=10];
+    chrome -> war [label="HTTP local · Basic Auth\nTraduction et lecture audio"];
+    python -> war [label="HTTP local · Basic Auth\nTraduction"];
+    php -> war [label="HTTP local · Basic Auth\nTraduction"];
+  }
+
+  phone [label=<<FONT POINT-SIZE="10">« device »</FONT><BR/><B>Téléphone</B><BR/>Expo Go · React Native>, shape=box3d, fillcolor="#e0f2ee", color="#529487"];
+  gemini [label=<<FONT POINT-SIZE="10">« externalNode »</FONT><BR/><B>API Google Gemini</B><BR/>Traduction et synthèse vocale>, shape=box3d, fillcolor="#e0f2ee", color="#529487"];
+
+  {rank=same; war; phone;}
+  phone -> war [label="HTTP sur Wi-Fi · :8081\nBasic Auth · Traduction", constraint=false];
+  metro -> phone [label="Wi-Fi · :8084\nChargement du code JS", style=dashed, dir=back, arrowtail=vee];
+  war:se -> gemini [label="HTTPS · x-goog-api-key\nClé lue côté WildFly"];
+}

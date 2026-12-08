@@ -1,0 +1,59 @@
+digraph Classes {
+  graph [charset="UTF-8", bgcolor="#ffffff", pad=0.28, nodesep=0.4, ranksep=0.64,
+         labelloc=t, fontname="DejaVu Sans Bold", fontsize=22,
+         label="Tamghrabit Translator · Diagramme de classes"];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11, fontcolor="#172640"];
+  edge [color="#405473", fontcolor="#405473", fontname="DejaVu Sans", fontsize=10, arrowsize=0.85];
+
+  Application [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9" COLOR="#7186a4">
+      <TR><TD BGCOLOR="#edf2f8"><FONT POINT-SIZE="10">« Jakarta REST »</FONT><BR/><B>Application</B></TD></TR>
+    </TABLE>>];
+  TransApplication [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9" COLOR="#7186a4">
+      <TR><TD BGCOLOR="#e4edf9"><FONT POINT-SIZE="10">Base commune des ressources · /api</FONT><BR/><B>TransApplication</B></TD></TR>
+    </TABLE>>];
+  TranslatorResource [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#2b5b93">
+      <TR><TD BGCOLOR="#dceafb"><FONT POINT-SIZE="10">« ressource REST » · POST /api/translate</FONT><BR/><B>TranslatorResource</B></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">− <U>GEMINI : GeminiClient</U><BR ALIGN="LEFT"/>− <U>CACHE : LruCache&lt;String&gt;</U></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">+ translate(request : JsonObject) : Response</TD></TR>
+    </TABLE>>];
+  SpeechResource [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#2b5b93">
+      <TR><TD BGCOLOR="#dceafb"><FONT POINT-SIZE="10">« ressource REST » · POST /api/speak</FONT><BR/><B>SpeechResource</B></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">− <U>TTS : GeminiSpeechClient</U><BR ALIGN="LEFT"/>− <U>CACHE : LruCache&lt;byte[]&gt;</U></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">+ speak(request : JsonObject) : Response</TD></TR>
+    </TABLE>>];
+  GeminiClient [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#368071">
+      <TR><TD BGCOLOR="#e0f2ee"><B>GeminiClient</B></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">− httpClient : HttpClient</TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">+ translate(text : String, apiKey : String) : String</TD></TR>
+    </TABLE>>];
+  GeminiSpeechClient [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#368071">
+      <TR><TD BGCOLOR="#e0f2ee"><B>GeminiSpeechClient</B></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">− httpClient : HttpClient</TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">+ speak(text : String, apiKey : String) : byte[]</TD></TR>
+    </TABLE>>];
+  LruCache [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#8a683b">
+      <TR><TD BGCOLOR="#faf0db"><B>LruCache&lt;V&gt;</B></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">− map : Map&lt;String, V&gt;</TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">+ LruCache(maxEntries : int)<BR ALIGN="LEFT"/>+ get(key : String) : V<BR ALIGN="LEFT"/>+ put(key : String, value : V) : void</TD></TR>
+    </TABLE>>];
+
+  {rank=same; TransApplication; Application;}
+  {rank=same; TranslatorResource; SpeechResource;}
+  {rank=same; GeminiClient; LruCache; GeminiSpeechClient;}
+
+  TransApplication -> Application [arrowhead=empty, minlen=2];
+  TransApplication -> TranslatorResource [style=invis];
+  Application -> SpeechResource [style=invis];
+  TranslatorResource -> GeminiClient [arrowhead=vee];
+  TranslatorResource -> LruCache [arrowhead=vee, label="Cache de 200 entrées"];
+  SpeechResource -> LruCache [arrowhead=vee, label="Cache de 30 entrées"];
+  SpeechResource -> GeminiSpeechClient [arrowhead=vee];
+  GeminiClient -> LruCache -> GeminiSpeechClient [style=invis, weight=12];
+}
